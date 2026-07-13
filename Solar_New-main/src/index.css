@@ -1,0 +1,49 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply font-body bg-light text-dark transition-colors duration-300;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading text-darker transition-colors duration-300;
+  }
+  
+  /* Dark mode overrides */
+  .dark body {
+    @apply bg-darker text-light-dark;
+  }
+  .dark h1, .dark h2, .dark h3, .dark h4, .dark h5, .dark h6 {
+    @apply text-white;
+  }
+}
+
+@layer components {
+  /* Glassmorphism Classes for premium look */
+  .glass-nav {
+    @apply bg-white/85 backdrop-blur-md border-b border-light-border/50 transition-all duration-300;
+  }
+  .dark .glass-nav {
+    @apply bg-darker/90 backdrop-blur-md border-b border-dark-border/30;
+  }
+  
+  .glass-card {
+    @apply bg-white/90 backdrop-blur-md border border-light-border/50 rounded-2xl shadow-sm hover:shadow-lg transition-all duration-300;
+  }
+  .dark .glass-card {
+    @apply bg-dark-light/50 backdrop-blur-md border border-dark-border/30 shadow-none hover:border-primary/30;
+  }
+}
+
+/* Custom Hide Scrollbar Utilities */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
